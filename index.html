@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dušan Stoiljković, Android / Kotlin Developer</title>
+<meta name="description" content="Android / Kotlin developer in Niš, Serbia. Experience, projects with source code, and CV.">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://dusanstoiljkovic.com/">
+<meta property="og:title" content="Dušan Stoiljković, Android / Kotlin Developer">
+<meta property="og:description" content="Experience, projects with source code, and CV.">
+<meta property="og:image" content="https://dusanstoiljkovic.com/uploads/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="uploads/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+  <img src="uploads/dusan.webp" width="560" height="560" alt="Dušan Stoiljković">
+  <div class="who">
+    <h1>Dušan Stoiljković</h1>
+    <p data-t="role">Android / Kotlin Developer</p>
+    <p data-t="degreeShort">BSc in Software Engineering, 2026</p>
+    <p data-t="city">Niš, Serbia</p>
+  </div>
+  <nav>
+    <a href="#experience" data-t="experience">Experience</a>
+    <a href="#projects" data-t="projects">Projects</a>
+    <a href="#education" data-t="education">Education</a>
+    <a href="#skills" data-t="skills">Skills</a>
+  </nav>
+  <div class="contact">
+    <a class="cv" href="uploads/Dusan-Stoiljkovic-CV.pdf" download data-t="cv">Download CV</a>
+    <a href="mailto:stoiljkovicdusan02@gmail.com">stoiljkovicdusan02@gmail.com</a>
+    <a href="https://github.com/DusanStoiljkovic">github.com/DusanStoiljkovic</a>
+    <a href="https://www.linkedin.com/in/dusan-stoiljkovic-508a51235/">LinkedIn</a>
+  </div>
+</header>
+
+<main>
+  <div class="lang">
+    <button type="button" data-lang="en" aria-pressed="true">English</button>
+    <button type="button" data-lang="de" aria-pressed="false">Deutsch</button>
+    <button type="button" data-lang="sr" aria-pressed="false">Srpski</button>
+  </div>
+
+  <p class="lead" data-t="lead">I build Android apps in Kotlin and Jetpack Compose.</p>
+
+  <section id="experience">
+    <h2 data-t="experience">Experience</h2>
+
+    <article class="row">
+      <p class="label" data-t="job1Date">Since June 2026</p>
+      <div>
+        <h3 data-t="job1">Android Developer</h3>
+        <p class="place">Nissatech Innovation Centre, Niš</p>
+        <p data-t="job1Text">I take features of a health-monitoring app from the API request to the finished screen.</p>
+        <ol class="path">
+          <li><b data-t="calls">API calls</b> <span data-t="callsText">REST requests and responses</span></li>
+          <li><b data-t="models">Models</b> <span data-t="modelsText">Data classes and mappers</span></li>
+          <li><b data-t="viewModels">ViewModels</b> <span data-t="viewModelsText">Loading, empty, error and success states</span></li>
+          <li><b data-t="screens">Screens</b> <span data-t="screensText">Built in Jetpack Compose</span></li>
+        </ol>
+        <p class="errors"><b data-t="errors">Errors</b> <span data-t="errorsText">Exceptions are caught, users see a safe message (SafeError), details go to Graylog.</span></p>
+        <p class="stack">Kotlin Multiplatform, Jetpack Compose, MVVM, REST, Graylog</p>
+      </div>
+    </article>
+
+    <article class="row">
+      <p class="label" data-t="job2Date">April 2026</p>
+      <div>
+        <h3 data-t="job2">Backend Developer Intern</h3>
+        <p class="place">HORISEN</p>
+        <p data-t="job2Text">Cinema booking backend in Go, built with a mentor: REST API design and data modeling. It later became my bachelor’s thesis.</p>
+      </div>
+    </article>
+  </section>
+
+  <section id="projects">
+    <h2 data-t="projects">Projects</h2>
+    <div class="projects">
+      <article class="main-project">
+        <a class="picture" href="https://github.com/DusanStoiljkovic/reelog"><img src="uploads/project-reelog.webp" width="1200" height="750" alt="Reelog on GitHub: three screens of the app"></a>
+        <div>
+          <h3>Reelog</h3>
+          <p class="stack">Kotlin Multiplatform, Compose, Ktor Client, Room, Koin</p>
+          <p data-t="p1">Android film diary with search, a watchlist, ratings and yearly statistics. It uses MVVM with separate data, domain and presentation layers, and keeps the diary offline in Room. Planned next: a backend in Python and FastAPI.</p>
+          <p class="links"><a href="https://github.com/DusanStoiljkovic/reelog" data-t="code">Source code</a></p>
+        </div>
+      </article>
+      <article>
+        <a class="picture" href="https://github.com/DusanStoiljkovic/cinema-microservices-system"><img src="uploads/project-cinema.webp" width="1200" height="750" alt="Cinema Microservices System on GitHub: an API gateway in front of three services, each with its own database"></a>
+        <h3>Cinema Microservices System</h3>
+        <p class="stack">Go, GORM, MySQL, Docker</p>
+        <p data-t="p2">Bachelor’s thesis: a cinema booking backend that uses transactions and row locking to prevent double bookings.</p>
+        <p class="links"><a href="https://github.com/DusanStoiljkovic/cinema-microservices-system" data-t="code">Source code</a></p>
+      </article>
+      <article>
+        <a class="picture" href="https://github.com/DusanStoiljkovic/MERN-Toy-Store"><img src="uploads/project-toybeam.webp" width="1200" height="750" alt="ToyBeam on GitHub: home page of the shop" loading="lazy"></a>
+        <h3>ToyBeam</h3>
+        <p class="stack">Node.js, Express, MongoDB, React</p>
+        <p data-t="p3">Online toy shop with a REST API, JWT authentication, a cart, orders and reviews.</p>
+        <p class="links"><a href="https://github.com/DusanStoiljkovic/API-ToyBeam" data-t="codeApi">API code</a> <a href="https://github.com/DusanStoiljkovic/MERN-Toy-Store" data-t="codeShop">Storefront code</a></p>
+      </article>
+      <article>
+        <a class="picture" href="https://admin-dashboard.dusanstoiljkovic.com/"><img src="uploads/project-dashboard.webp" width="1200" height="750" alt="Admin Dashboard live: charts and a list of transactions" loading="lazy"></a>
+        <h3>Admin Dashboard</h3>
+        <p class="stack">Next.js, React, Tailwind CSS, shadcn/ui</p>
+        <p data-t="p4">Admin interface with charts, tables and light and dark themes, shown with sample data.</p>
+        <p class="links"><a href="https://admin-dashboard.dusanstoiljkovic.com/" data-t="live">Live demo</a> <a href="https://github.com/DusanStoiljkovic/Admin-Dashboard" data-t="code">Source code</a></p>
+      </article>
+    </div>
+  </section>
+
+  <section id="education">
+    <h2 data-t="education">Education</h2>
+    <article class="row">
+      <p class="label">2026</p>
+      <div>
+        <h3 data-t="degree">BSc in Software Engineering (240 ECTS)</h3>
+        <p class="place" data-t="university">Singidunum University, Serbia</p>
+        <p data-t="thesis">Thesis: Development of a Cinema System Using Microservice Architecture</p>
+        <p><span data-t="supervisor">Supervisor:</span> <a href="https://aleksandar.jevremovic.org/">prof. dr Aleksandar Jevremović</a></p>
+      </div>
+    </article>
+  </section>
+
+  <section id="skills">
+    <h2 data-t="skills">Skills</h2>
+    <div class="row"><p class="label">Android</p><p>Kotlin, Jetpack Compose, Kotlin Multiplatform, MVVM, Coroutines, Flow, Room, Koin, Ktor</p></div>
+    <div class="row"><p class="label">Backend</p><p>Go, Node.js, Express, REST, JWT, Docker</p></div>
+    <div class="row"><p class="label" data-t="databases">Databases</p><p>PostgreSQL, MySQL, MongoDB</p></div>
+    <div class="row"><p class="label">Web</p><p>JavaScript, TypeScript, React, Next.js, Vue.js</p></div>
+    <div class="row"><p class="label" data-t="tools">Tools</p><p>Git, JUnit, Graylog, Android Studio</p></div>
+    <div class="row"><p class="label" data-t="learning">Learning now</p><p>Python, FastAPI</p></div>
+    <div class="row"><p class="label" data-t="languages">Languages</p><p data-t="languageList">Serbian (native), English (B2), German (A1)</p></div>
+  </section>
+</main>
+
+<script src="main.js"></script>
+</body>
+</html>

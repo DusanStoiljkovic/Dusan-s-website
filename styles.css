@@ -1,0 +1,179 @@
+/* Fonts are stored here, not loaded from Google, so visitors' data stays on this site. */
+@font-face {
+  font-family: "Public Sans";
+  src: url("fonts/public-sans-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+2000-206F, U+20AC;
+}
+@font-face {
+  font-family: "Public Sans";
+  src: url("fonts/public-sans-latin-ext.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0100-02BA;
+}
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("fonts/source-serif-latin.woff2") format("woff2");
+  font-weight: 200 900;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+2000-206F, U+20AC;
+}
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("fonts/source-serif-latin-ext.woff2") format("woff2");
+  font-weight: 200 900;
+  font-display: swap;
+  unicode-range: U+0100-02BA;
+}
+
+:root {
+  color-scheme: light;
+  --pine: #14342b;
+  --paper: #fafbfa;
+  --text: #22302b;
+  --muted: #53655d;
+  --line: #c3cec8;
+  --link: #1b4fbf;
+  --serif: "Source Serif 4", Georgia, serif;
+  font-size: clamp(1rem, 0.6rem + 0.5vw, 1.2rem);
+}
+
+*, *::before { box-sizing: border-box; }
+h1, h2, h3, p, ol { margin: 0; padding: 0; }
+
+body {
+  margin: 0;
+  display: grid;
+  grid-template-columns: clamp(290px, 25vw, 440px) minmax(0, 1fr);
+  background: var(--paper);
+  color: var(--text);
+  font: 400 1rem/1.55 "Public Sans", Arial, sans-serif;
+}
+a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+/* Left column */
+header {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  padding: 2.4rem 2rem;
+  background: var(--pine);
+  color: #c9d9d0;
+}
+header a { color: inherit; text-decoration: none; }
+header a:hover { color: #fff; text-decoration: underline; }
+header img { display: block; width: 8rem; height: 8rem; object-fit: cover; }
+h1 { margin: 1.2rem 0 0.5rem; color: #fff; font: 600 1.85rem/1.1 var(--serif); }
+.who p:first-of-type { color: #fff; }
+nav { display: grid; justify-items: start; gap: 0.35rem; margin-block: 1.8rem; }
+nav .on { color: #fff; font-weight: 700; }
+.contact { display: grid; justify-items: start; gap: 0.3rem; margin-top: auto; font-size: 0.92rem; }
+.contact .cv { margin-bottom: 0.7rem; padding: 0.65rem 1.1rem; background: #fff; color: var(--pine); font-size: 1rem; font-weight: 700; }
+.contact .cv:hover { background: #dfeae3; color: var(--pine); text-decoration: none; }
+
+/* Right column */
+main { max-width: 68rem; padding: 1.6rem clamp(2rem, 6vw, 6rem) 5rem; }
+.lang { display: flex; justify-content: flex-end; gap: 1.1rem; }
+.lang button { padding: 0.3rem 0; border: 0; background: none; color: var(--link); font: inherit; font-size: 0.9rem; cursor: pointer; }
+.lang button:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.lang button[aria-pressed="true"] { color: var(--text); font-weight: 700; text-decoration: none; }
+.lead { margin-top: 1.3rem; font: 400 2.05rem/1.2 var(--serif); text-wrap: balance; }
+section { padding-top: 2.6rem; }
+h2 { margin-bottom: 1.4rem; padding-bottom: 0.45rem; border-bottom: 1px solid var(--line); font: 600 1.55rem/1.2 var(--serif); }
+h3 { font-size: 1.1rem; font-weight: 700; line-height: 1.35; }
+
+.row { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 0 1.8rem; }
+article.row + article.row { margin-top: 2.2rem; }
+div.row + div.row { margin-top: 0.45rem; }
+.label, .place, .stack { color: var(--muted); }
+.place + p { margin-top: 0.55rem; }
+.stack { font-size: 0.92rem; }
+
+/* From the API call to the screen. The solid line is the normal path, the dashed one is what happens on an error. */
+.path { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 1.7rem; list-style: none; }
+.path li, .errors { position: relative; padding: 0.85rem 1rem 0 0; border-top: 2px solid var(--pine); line-height: 1.4; }
+.path li:last-child { border-color: transparent; }
+.path b, .path span, .errors b { display: block; }
+.path span { margin-top: 0.15rem; font-size: 0.92rem; }
+.path li::before, .errors::before { content: ""; position: absolute; top: -7px; left: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--pine); }
+.errors { margin-top: 1.6rem; border-top: 2px dashed var(--muted); }
+.errors::before { border: 2px solid var(--muted); background: var(--paper); }
+.errors + .stack { margin-top: 1.2rem; }
+
+/* Projects */
+.projects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.6rem 1.8rem; }
+.main-project { grid-column: 1 / -1; display: grid; grid-template-columns: 1.15fr 1fr; gap: 1.8rem; align-items: center; }
+.picture { display: block; border: 1px solid var(--line); }
+.picture:hover { border-color: var(--link); }
+.picture img { display: block; width: 100%; height: auto; }
+.picture + h3 { margin-top: 0.9rem; }
+.projects p { line-height: 1.5; }
+.stack + p { margin-top: 0.5rem; }
+.links { display: flex; flex-wrap: wrap; gap: 0.2rem 1.2rem; margin-top: 0.6rem; font-weight: 600; }
+
+/* Phones and small windows: the left column becomes the top of the page. */
+@media screen and (max-width: 860px) {
+  body { display: block; }
+  header { position: static; height: auto; display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 1.3rem 1.1rem; padding: 1.5rem 1.25rem; }
+  header img { width: 5.5rem; height: 5.5rem; }
+  h1 { margin: 0 0 0.3rem; font-size: 1.55rem; }
+  .who { line-height: 1.4; }
+  nav { display: none; }
+  .contact { grid-column: 1 / -1; margin: 0; }
+  .contact a { padding-block: 0.2rem; }
+  .contact .cv { padding: 0.75rem 1.2rem; }
+  main { padding: 1rem 1.25rem 3.5rem; }
+  .lead { font-size: 1.6rem; }
+  section { padding-top: 2.2rem; }
+  .row { grid-template-columns: minmax(0, 1fr); }
+  div.row + div.row { margin-top: 0.9rem; }
+  .projects, .main-project { grid-template-columns: minmax(0, 1fr); }
+  .projects { gap: 2.4rem; }
+  .main-project { gap: 0.9rem; }
+  .links a { padding-block: 0.3rem; }
+
+  /* The path runs down instead of across. */
+  .path { display: block; margin-top: 1.4rem; }
+  .path li, .errors { padding: 0 0 1.1rem 1.4rem; border-top: 0; border-left: 2px solid var(--pine); }
+  .path li::before, .errors::before { top: 0; left: -7px; }
+  .path b, .errors b { margin-top: -0.3rem; }
+  .errors { margin-top: 0; padding-bottom: 0; border-left: 2px dashed var(--muted); }
+}
+
+/* Paper: the same page becomes a one-page A4 CV. */
+@media print {
+  @page { size: A4; margin: 10mm 16mm; }
+  :root { --paper: #fff; font-size: 10pt; }
+  body { display: block; line-height: 1.4; }
+  nav, .lang, .cv, .lead, .picture, .path + .errors + .stack { display: none; }
+
+  header { position: static; height: auto; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.4rem 2rem; padding: 0 0 0.9rem; border-bottom: 2px solid var(--pine); background: none; color: var(--muted); }
+  header img { grid-column: 2; grid-row: 1 / 3; width: 27mm; height: 27mm; }
+  h1 { margin: 0 0 0.25rem; color: var(--pine); font-size: 2.2rem; }
+  .who p:first-of-type { color: var(--text); font-weight: 700; }
+  .contact { grid-column: 1; grid-row: 2; display: flex; gap: 1.4rem; margin: 0; }
+
+  main { max-width: none; padding: 0; }
+  section { padding-top: 0.85rem; }
+  h2 { margin-bottom: 0.55rem; padding-bottom: 0.15rem; font-size: 1.25rem; break-after: avoid; }
+  .row { grid-template-columns: 7.8rem minmax(0, 1fr); gap: 0 1rem; }
+  article.row + article.row { margin-top: 0.8rem; }
+  div.row + div.row { margin-top: 0; }
+  .place + p { margin-top: 0.25rem; }
+  .path { margin-top: 1rem; }
+  .path li, .errors { padding-top: 0.6rem; line-height: 1.35; }
+  .errors { margin-top: 0.75rem; }
+  .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem 2rem; }
+  .projects p { line-height: 1.4; }
+  .main-project { grid-column: auto; display: block; }
+  .picture + h3 { margin-top: 0; }
+  .stack + p { margin-top: 0.2rem; }
+  .links { margin-top: 0.1rem; }
+}
